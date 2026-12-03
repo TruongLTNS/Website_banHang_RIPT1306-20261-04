@@ -1,0 +1,7 @@
+# Trường-code (có thêm đoạn Mạnh-code, đánh dấu bên dưới)
+.env
+node_modules
+dist
+# Mạnh-code
+*.log
+.DS_Store
