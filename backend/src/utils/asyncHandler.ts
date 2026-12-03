@@ -1,3 +1,4 @@
+// Trường-code
 import type { NextFunction, Request, RequestHandler, Response } from 'express';
 
 type AsyncFn = (req: Request, res: Response, next: NextFunction) => Promise<unknown>;

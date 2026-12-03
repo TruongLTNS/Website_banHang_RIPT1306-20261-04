@@ -1,3 +1,4 @@
+// Trường-code
 import { Router } from 'express';
 import { getMe, login, register } from '../controllers/authController';
 import { protect } from '../middleware/authMiddleware';

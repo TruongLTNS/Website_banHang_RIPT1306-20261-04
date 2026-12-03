@@ -1,3 +1,4 @@
+// Trường-code
 import mongoose from 'mongoose';
 
 export default async function connectDB(): Promise<void> {

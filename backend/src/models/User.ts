@@ -1,3 +1,4 @@
+// Trường-code
 import { Schema, model, type HydratedDocument, type Model } from 'mongoose';
 import bcrypt from 'bcryptjs';
 

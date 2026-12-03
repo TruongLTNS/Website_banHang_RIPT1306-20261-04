@@ -1,3 +1,4 @@
+// Trường-code
 export type Role = 'user' | 'admin';
 
 export interface User {

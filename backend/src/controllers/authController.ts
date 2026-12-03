@@ -1,3 +1,4 @@
+// Trường-code
 import type { Response } from 'express';
 import User, { type UserDoc } from '../models/User';
 import asyncHandler from '../utils/asyncHandler';
@@ -18,7 +19,6 @@ const sendAuth = (res: Response, status: number, user: UserDoc) =>
     },
   });
 
-// POST /api/auth/register
 export const register = asyncHandler(async (req, res) => {
   const { name, email, password, phone, address } = req.body;
   if (!name || !email || !password) {
@@ -27,12 +27,10 @@ export const register = asyncHandler(async (req, res) => {
   if (await User.findOne({ email: String(email).toLowerCase() })) {
     throw new HttpError(409, 'Email đã được sử dụng');
   }
-  // Không cho client tự đặt role => luôn là 'user'
   const user = await User.create({ name, email, password, phone, address });
   sendAuth(res, 201, user);
 });
 
-// POST /api/auth/login
 export const login = asyncHandler(async (req, res) => {
   const { email, password } = req.body;
   if (!email || !password) throw new HttpError(400, 'Vui lòng nhập email và mật khẩu');
@@ -44,7 +42,6 @@ export const login = asyncHandler(async (req, res) => {
   sendAuth(res, 200, user);
 });
 
-// GET /api/auth/me
 export const getMe = asyncHandler(async (req, res) => {
   res.json({ success: true, user: req.user });
 });

@@ -1,3 +1,4 @@
+// Trường-code, Mạnh-code
 import type { ErrorRequestHandler, RequestHandler } from 'express';
 import { HttpError } from '../utils/HttpError';
 
@@ -15,6 +16,10 @@ export const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
   } else if (err.code === 11000) {
     status = 409;
     message = 'Email đã được sử dụng';
+    // Mạnh-code: bắt đầu
+    const field = Object.keys(err.keyValue || {})[0];
+    if (field && field !== 'email') message = `${field} đã tồn tại`;
+    // Mạnh-code: kết thúc
   } else if (err.name === 'CastError') {
     status = 400;
     message = 'ID không hợp lệ';

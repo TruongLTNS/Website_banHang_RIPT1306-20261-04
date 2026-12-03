@@ -1,3 +1,4 @@
+// Trường-code
 import jwt, { type SignOptions } from 'jsonwebtoken';
 
 export default function generateToken(userId: string): string {
